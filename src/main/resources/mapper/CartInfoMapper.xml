@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dessert.mall.module.cart_info.mapper.CartInfoMapper">
+
+    <sql id="whereCondition">
+        <where>
+            <if test="entity.id != null">
+                AND cartInfo.id = #{entity.id}
+            </if>
+            <if test="entity.userId != null">
+                AND cartInfo.user_id = #{entity.userId}
+            </if>
+            <if test="entity.productId != null">
+                AND cartInfo.product_id = #{entity.productId}
+            </if>
+        </where>
+    </sql>
+
+    <!-- 分页查询 -->
+    <select id="pageQuery" resultType="com.dessert.mall.module.cart_info.entity.CartInfo">
+        SELECT cartInfo.*
+        FROM cart_info cartInfo
+        <include refid="whereCondition"/>
+        ORDER BY cartInfo.create_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <!-- 查询总数 -->
+    <select id="countQuery" resultType="java.lang.Long">
+        SELECT COUNT(1)
+        FROM cart_info cartInfo
+        <include refid="whereCondition"/>
+    </select>
+
+    <!-- 列表查询（不分页） -->
+    <select id="listQuery" resultType="com.dessert.mall.module.cart_info.entity.CartInfo">
+        SELECT cartInfo.*
+        FROM cart_info cartInfo
+        <include refid="whereCondition"/>
+        ORDER BY cartInfo.create_time DESC
+    </select>
+
+    <!-- 根据ID查询 -->
+    <select id="getById" resultType="com.dessert.mall.module.cart_info.entity.CartInfo">
+        SELECT cartInfo.*
+        FROM cart_info cartInfo
+        WHERE cartInfo.id = #{id}
+    </select>
+
+</mapper>

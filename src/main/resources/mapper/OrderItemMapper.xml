@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dessert.mall.module.order_item.mapper.OrderItemMapper">
+
+    <sql id="whereCondition">
+        <where>
+            <if test="entity.id != null">
+                AND orderItem.id = #{entity.id}
+            </if>
+            <if test="entity.orderId != null">
+                AND orderItem.order_id = #{entity.orderId}
+            </if>
+            <if test="entity.productId != null">
+                AND orderItem.product_id = #{entity.productId}
+            </if>
+            <if test="entity.shopId != null">
+                AND EXISTS (
+                    SELECT 1 FROM order_info oi
+                    WHERE oi.id = orderItem.order_id AND oi.shop_id = #{entity.shopId}
+                )
+            </if>
+        </where>
+    </sql>
+
+    <!-- 分页查询 -->
+    <select id="pageQuery" resultType="com.dessert.mall.module.order_item.entity.OrderItem">
+        SELECT orderItem.*
+        FROM order_item orderItem
+        <include refid="whereCondition"/>
+        ORDER BY orderItem.create_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <!-- 查询总数 -->
+    <select id="countQuery" resultType="java.lang.Long">
+        SELECT COUNT(1)
+        FROM order_item orderItem
+        <include refid="whereCondition"/>
+    </select>
+
+    <!-- 列表查询（不分页，关联商品信息） -->
+    <select id="listQuery" resultType="com.dessert.mall.module.order_item.entity.OrderItem">
+        SELECT orderItem.*,
+               productInfo.product_name AS productName,
+               productInfo.cover_img AS coverImg
+        FROM order_item orderItem
+        LEFT JOIN product_info productInfo ON orderItem.product_id = productInfo.id
+        <include refid="whereCondition"/>
+        ORDER BY orderItem.id ASC
+    </select>
+
+    <!-- 根据ID查询 -->
+    <select id="getById" resultType="com.dessert.mall.module.order_item.entity.OrderItem">
+        SELECT orderItem.*
+        FROM order_item orderItem
+        WHERE orderItem.id = #{id}
+    </select>
+
+</mapper>

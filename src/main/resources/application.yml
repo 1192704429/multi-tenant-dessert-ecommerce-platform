@@ -1,0 +1,123 @@
+server:
+  port: 8092
+spring:
+  profiles:
+    active: dev
+  application:
+    name: multi_tenant_dessert_mall # 应用名称(也做为SHA-256加解密的盐值)
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    url: jdbc:mysql://127.0.0.1:3306/tpsc?useUnicode=true&characterEncoding=UTF8&useSSL=false&serverTimezone=Asia/Shanghai&connectionCollation=utf8mb4_unicode_ci
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  servlet:
+    multipart:
+      max-file-size: 500MB
+      max-request-size: 500MB
+
+logging:
+  level:
+    # 屏蔽 Druid 丢弃长时间空闲连接时打印的 ERROR 日志（连接被 MySQL/网络关闭后池主动丢弃，属正常清理）
+    com.alibaba.druid.pool.DruidAbstractDataSource: 'OFF'
+
+# 本地文件上传配置开始
+file:
+  upload-dir: D:\\uploads\\  # 上传文件的目录
+  access-url: http://localhost:${server.port}/uploads  # 访问文件的URL前缀
+# 本地文件上传配置结束
+
+# 文件转换模块（Office/PDF/图片 → 页图 + OCR + 切片）
+file-conversion:
+  enabled: false
+  soffice-path: E:\\env\\libreOffice\\program\\soffice.exe
+  dpi: 200
+  delete-intermediate-pdf: true
+  chunk-size: 500
+  window-size: 100
+
+baidu:
+  ocr:
+    app-id: xxx
+    api-key: xxx
+    secret-key: xxx
+
+secret-key: 1234567890123456 # 密钥(默认值)
+check-captcha: false  # 是否开启验证码校验
+
+mybatis-plus:
+  #sql语句Xml扫描
+  mapper-locations: classpath:/mapper/**/*.xml
+  #实体扫描，多个package用逗号或者分号分隔
+  typeAliasesPackage: com.dessert.mall.entity
+  global-config:
+    #数据库相关配置
+    db-config:
+      #主键类型 AUTO:"数据库ID自增",INPUT:"用户输入ID",ID_WORKER:"全局唯一ID (数字类型唯一ID)",UUID:"全局唯一ID UUID";
+      id-type: AUTO
+      logic-delete-field: 1
+      logic-not-delete-value: 0
+    banner: false
+  #原生配置
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    call-setters-on-nulls: true
+    jdbc-type-for-null: 'null'
+
+
+ai-chat:
+  api-url: https://spark-api-open.xf-yun.com/v1/chat/completions   # 默认使用 DeepSeek，可按需替换
+  api-key: xxx       # 在这里配置 DeepSeek 或其他厂商的 API Key
+  model: xxx                              # 模型 ID，如 deepseek-chat、gpt-4.1 等
+
+# 机器人问答模块
+chatbot:
+  enabled: true
+  prompt:
+    classpath: prompt/mall-chatbot.txt
+
+# 是否开启第三方支付，1 开启 ，0 关闭
+openThirdPay: 1
+
+# 统一第三方支付平台（openThirdPay=1 时生效）
+third-pay:
+  prepay-url: http://pay.azhou.cloud/pay/create
+  repay-url: http://pay.azhou.cloud/pay/repay
+  app-id: 10001
+  api-key: sk_test_my_secret_2026
+  notify-url: http://x42634e8.natappfree.cc/pay/result-notify
+
+# 本地微信支付配置（openThirdPay=0 时生效，请自行填写）
+wx:
+  pay:
+    app_id: 请填写您的微信支付APPID
+    mch_id: 请填写您的微信支付商户号
+    api_key3: 请填写您的APIv3密钥
+    serial_number: 请填写您的商户API证书序列号
+    private_key_path: 请填写您的商户API私钥文件路径（如 D:\cert\apiclient_key.pem）
+    notify_url: 请填写您的微信支付异步通知地址（如 http://你的域名/pay/notify/wxPcPay）
+
+# 本地支付宝支付配置（openThirdPay=0 时生效，请自行填写）
+ali:
+  pay:
+    app_id: 请填写您的支付宝应用APPID
+    merchant_private_key: 请填写您的应用私钥（PKCS8）
+    ali_public_key: 请填写您的支付宝公钥
+    notify_url: 请填写您的支付宝异步通知地址（如 http://你的域名/pay/notify/aliPcPay）
+    return_url: 请填写支付成功后的浏览器跳转地址
+    gateway_url: https://openapi.alipay.com/gateway.do
+
+# 向量检索模块（Qdrant + BGE 中文 Embedding）
+vector:
+  enabled: true
+  # 项目启动刷新向量数据库
+  rebuild-on-startup: true
+  qdrant:
+    url: http://127.0.0.1:6333
+  embedding:
+    query-prefix: "为这个句子生成表示以用于检索相关文章："
+    dimension: 512
+  search:
+    default-top-k: 5
+    score-threshold: 0.55

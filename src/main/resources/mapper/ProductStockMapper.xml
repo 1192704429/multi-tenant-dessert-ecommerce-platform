@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dessert.mall.module.product_stock.mapper.ProductStockMapper">
+
+    <sql id="fromJoin">
+        FROM product_stock productStock
+        INNER JOIN product_info pi ON pi.id = productStock.product_id
+    </sql>
+
+    <sql id="whereCondition">
+        <where>
+            <if test="entity.id != null">
+                AND productStock.id = #{entity.id}
+            </if>
+            <if test="entity.productId != null">
+                AND productStock.product_id = #{entity.productId}
+            </if>
+            <if test="entity.shopId != null">
+                AND pi.shop_id = #{entity.shopId}
+            </if>
+            <if test="entity.productName != null and entity.productName != ''">
+                AND pi.product_name LIKE CONCAT('%', #{entity.productName}, '%')
+            </if>
+            <if test="entity.warnFilter != null and entity.warnFilter == 1">
+                AND productStock.stock_num &lt;= productStock.warn_num
+            </if>
+        </where>
+    </sql>
+
+    <sql id="orderBy">
+        ORDER BY
+            CASE WHEN productStock.stock_num &lt;= productStock.warn_num THEN 0 ELSE 1 END,
+            productStock.stock_num ASC,
+            productStock.create_time DESC
+    </sql>
+
+    <!-- 分页查询 -->
+    <select id="pageQuery" resultType="com.dessert.mall.module.product_stock.entity.ProductStock">
+        SELECT productStock.*,
+               pi.product_name AS productName,
+               pi.cover_img AS coverImg
+        <include refid="fromJoin"/>
+        <include refid="whereCondition"/>
+        <include refid="orderBy"/>
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <!-- 查询总数 -->
+    <select id="countQuery" resultType="java.lang.Long">
+        SELECT COUNT(1)
+        <include refid="fromJoin"/>
+        <include refid="whereCondition"/>
+    </select>
+
+    <!-- 列表查询（不分页） -->
+    <select id="listQuery" resultType="com.dessert.mall.module.product_stock.entity.ProductStock">
+        SELECT productStock.*,
+               pi.product_name AS productName,
+               pi.cover_img AS coverImg
+        <include refid="fromJoin"/>
+        <include refid="whereCondition"/>
+        <include refid="orderBy"/>
+    </select>
+
+    <!-- 根据ID查询 -->
+    <select id="getById" resultType="com.dessert.mall.module.product_stock.entity.ProductStock">
+        SELECT productStock.*,
+               pi.product_name AS productName,
+               pi.cover_img AS coverImg
+        FROM product_stock productStock
+        INNER JOIN product_info pi ON pi.id = productStock.product_id
+        WHERE productStock.id = #{id}
+    </select>
+
+</mapper>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dessert.mall.module.user_address.mapper.UserAddressMapper">
+
+    <sql id="whereCondition">
+        <where>
+            <if test="entity.id != null">
+                AND userAddress.id = #{entity.id}
+            </if>
+            <if test="entity.userId != null">
+                AND userAddress.user_id = #{entity.userId}
+            </if>
+            <if test="entity.isDefault != null">
+                AND userAddress.is_default = #{entity.isDefault}
+            </if>
+        </where>
+    </sql>
+
+    <!-- 分页查询 -->
+    <select id="pageQuery" resultType="com.dessert.mall.module.user_address.entity.UserAddress">
+        SELECT userAddress.*
+        FROM user_address userAddress
+        <include refid="whereCondition"/>
+        ORDER BY userAddress.is_default DESC, userAddress.create_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <!-- 查询总数 -->
+    <select id="countQuery" resultType="java.lang.Long">
+        SELECT COUNT(1)
+        FROM user_address userAddress
+        <include refid="whereCondition"/>
+    </select>
+
+    <!-- 列表查询（不分页） -->
+    <select id="listQuery" resultType="com.dessert.mall.module.user_address.entity.UserAddress">
+        SELECT userAddress.*
+        FROM user_address userAddress
+        <include refid="whereCondition"/>
+        ORDER BY userAddress.is_default DESC, userAddress.create_time DESC
+    </select>
+
+    <!-- 根据ID查询 -->
+    <select id="getById" resultType="com.dessert.mall.module.user_address.entity.UserAddress">
+        SELECT userAddress.*
+        FROM user_address userAddress
+        WHERE userAddress.id = #{id}
+    </select>
+
+</mapper>

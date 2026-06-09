@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dessert.mall.basic.mapper.EchartsMapper">
+
+    <select id="countUserByRoleType" resultType="com.dessert.mall.vo.EchartsDataVO">
+        SELECT CASE role_type WHEN 'admin' THEN '管理员' WHEN 'merchant' THEN '商家' ELSE '未知' END AS name, COUNT(*) AS value
+        FROM sys_user
+        <where>
+            <if test="roleType != null and roleType != ''">AND role_type = #{roleType}</if>
+        </where>
+        GROUP BY role_type
+    </select>
+
+    <select id="countOrderByStatus" resultType="com.dessert.mall.vo.EchartsDataVO">
+        SELECT CASE status WHEN 0 THEN '待支付' WHEN 1 THEN '待发货' WHEN 2 THEN '待收货' WHEN 3 THEN '已完成' WHEN 4 THEN '已取消' ELSE '未知' END AS name, COUNT(*) AS value
+        FROM order_info
+        <where>
+            <if test="status != null">AND status = #{status}</if>
+            <if test="shopId != null">AND shop_id = #{shopId}</if>
+            <if test="startTime != null and startTime != ''">AND create_time &gt;= #{startTime}</if>
+            <if test="endTime != null and endTime != ''">AND create_time &lt;= #{endTime}</if>
+        </where>
+        GROUP BY status
+    </select>
+
+    <select id="countProductByCategory" resultType="com.dessert.mall.vo.EchartsDataVO">
+        SELECT IFNULL(pc.category_name, '未分类') AS name, COUNT(pi.id) AS value
+        FROM product_info pi
+        LEFT JOIN product_category pc ON pi.category_id = pc.id
+        <where>
+            <if test="categoryId != null">AND pc.id = #{categoryId}</if>
+            <if test="status != null">AND pi.status = #{status}</if>
+            <if test="shopId != null">AND pi.shop_id = #{shopId}</if>
+        </where>
+        GROUP BY pc.id, pc.category_name
+    </select>
+
+    <select id="sumOrderAmountByPayType" resultType="com.dessert.mall.vo.EchartsDataVO">
+        SELECT CASE pay_type WHEN 1 THEN '微信' WHEN 2 THEN '支付宝' ELSE '未知' END AS name, IFNULL(SUM(total_amount), 0) AS value
+        FROM order_info
+        WHERE pay_type IS NOT NULL
+        <if test="payType != null">AND pay_type = #{payType}</if>
+        <if test="shopId != null">AND shop_id = #{shopId}</if>
+        <if test="startTime != null and startTime != ''">AND create_time &gt;= #{startTime}</if>
+        <if test="endTime != null and endTime != ''">AND create_time &lt;= #{endTime}</if>
+        GROUP BY pay_type
+    </select>
+
+    <select id="countUserByGender" resultType="com.dessert.mall.vo.EchartsDataVO">
+        SELECT CASE gender WHEN 0 THEN '未知' WHEN 1 THEN '男' WHEN 2 THEN '女' ELSE '未知' END AS name, COUNT(*) AS value
+        FROM user_info
+        <where>
+            <if test="gender != null">AND gender = #{gender}</if>
+            <if test="status != null">AND status = #{status}</if>
+        </where>
+        GROUP BY gender
+    </select>
+
+    <select id="countShopByStatus" resultType="com.dessert.mall.vo.EchartsDataVO">
+        SELECT CASE status WHEN 0 THEN '待审核' WHEN 1 THEN '通过' WHEN 2 THEN '拒绝' ELSE '未知' END AS name, COUNT(*) AS value
+        FROM shop_info
+        <where>
+            <if test="status != null">AND status = #{status}</if>
+            <if test="shopId != null">AND id = #{shopId}</if>
+            <if test="startTime != null and startTime != ''">AND create_time &gt;= #{startTime}</if>
+            <if test="endTime != null and endTime != ''">AND create_time &lt;= #{endTime}</if>
+        </where>
+        GROUP BY status
+    </select>
+
+    <select id="sumOrderAmountByShop" resultType="com.dessert.mall.vo.EchartsDataVO">
+        SELECT IFNULL(s.shop_name, '未知店铺') AS name, IFNULL(SUM(o.total_amount), 0) AS value
+        FROM order_info o
+        LEFT JOIN shop_info s ON o.shop_id = s.id
+        <where>
+            <if test="shopId != null">AND o.shop_id = #{shopId}</if>
+            <if test="status != null">AND o.status = #{status}</if>
+            <if test="startTime != null and startTime != ''">AND o.create_time &gt;= #{startTime}</if>
+            <if test="endTime != null and endTime != ''">AND o.create_time &lt;= #{endTime}</if>
+        </where>
+        GROUP BY o.shop_id, s.shop_name
+        ORDER BY value DESC
+        <if test="topLimit != null">LIMIT #{topLimit}</if>
+    </select>
+
+    <select id="countOrderByShop" resultType="com.dessert.mall.vo.EchartsDataVO">
+        SELECT IFNULL(s.shop_name, '未知店铺') AS name, COUNT(*) AS value
+        FROM order_info o
+        LEFT JOIN shop_info s ON o.shop_id = s.id
+        <where>
+            <if test="shopId != null">AND o.shop_id = #{shopId}</if>
+            <if test="status != null">AND o.status = #{status}</if>
+            <if test="startTime != null and startTime != ''">AND o.create_time &gt;= #{startTime}</if>
+            <if test="endTime != null and endTime != ''">AND o.create_time &lt;= #{endTime}</if>
+        </where>
+        GROUP BY o.shop_id, s.shop_name
+        ORDER BY value DESC
+        <if test="topLimit != null">LIMIT #{topLimit}</if>
+    </select>
+
+    <select id="sumOrderAmountByMonth" resultType="com.dessert.mall.vo.EchartsDataVO">
+        SELECT DATE_FORMAT(o.create_time, '%Y-%m') AS name, IFNULL(SUM(o.total_amount), 0) AS value
+        FROM order_info o
+        <where>
+            <if test="shopId != null">AND o.shop_id = #{shopId}</if>
+            <if test="status != null">AND o.status = #{status}</if>
+            <if test="startTime != null and startTime != ''">AND o.create_time &gt;= #{startTime}</if>
+            <if test="endTime != null and endTime != ''">AND o.create_time &lt;= #{endTime}</if>
+        </where>
+        GROUP BY DATE_FORMAT(o.create_time, '%Y-%m')
+        ORDER BY name ASC
+    </select>
+
+</mapper>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dessert.mall.module.shop_faq_info.mapper.ShopFaqInfoMapper">
+
+    <sql id="selectWithRelation">
+        SELECT shopFaqInfo.*,
+               shopInfo.shop_name AS shopName
+        FROM shop_faq_info shopFaqInfo
+        LEFT JOIN shop_info shopInfo ON shopFaqInfo.shop_id = shopInfo.id
+    </sql>
+
+    <sql id="whereCondition">
+        <where>
+            <if test="entity.id != null">
+                AND shopFaqInfo.id = #{entity.id}
+            </if>
+            <if test="entity.shopId != null">
+                AND shopFaqInfo.shop_id = #{entity.shopId}
+            </if>
+            <if test="entity.question != null and entity.question != ''">
+                AND shopFaqInfo.question LIKE CONCAT('%', #{entity.question}, '%')
+            </if>
+            <if test="entity.status != null">
+                AND shopFaqInfo.status = #{entity.status}
+            </if>
+        </where>
+    </sql>
+
+    <select id="pageQuery" resultType="com.dessert.mall.module.shop_faq_info.entity.ShopFaqInfo">
+        <include refid="selectWithRelation"/>
+        <include refid="whereCondition"/>
+        ORDER BY shopFaqInfo.sort_num ASC, shopFaqInfo.id ASC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countQuery" resultType="java.lang.Long">
+        SELECT COUNT(1)
+        FROM shop_faq_info shopFaqInfo
+        <include refid="whereCondition"/>
+    </select>
+
+    <select id="listQuery" resultType="com.dessert.mall.module.shop_faq_info.entity.ShopFaqInfo">
+        <include refid="selectWithRelation"/>
+        <include refid="whereCondition"/>
+        ORDER BY shopFaqInfo.sort_num ASC, shopFaqInfo.id ASC
+    </select>
+
+    <select id="getById" resultType="com.dessert.mall.module.shop_faq_info.entity.ShopFaqInfo">
+        <include refid="selectWithRelation"/>
+        WHERE shopFaqInfo.id = #{id}
+    </select>
+
+</mapper>

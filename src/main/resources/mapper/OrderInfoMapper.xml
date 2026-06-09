@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dessert.mall.module.order_info.mapper.OrderInfoMapper">
+
+    <sql id="selectWithRelation">
+        SELECT orderInfo.*,
+               userInfo.username AS userName,
+               userInfo.nickname AS userNickname,
+               shopInfo.shop_name AS shopName
+        FROM order_info orderInfo
+        LEFT JOIN user_info userInfo ON orderInfo.user_id = userInfo.id
+        LEFT JOIN shop_info shopInfo ON orderInfo.shop_id = shopInfo.id
+    </sql>
+
+    <sql id="whereCondition">
+        <where>
+            <if test="entity.id != null">
+                AND orderInfo.id = #{entity.id}
+            </if>
+            <if test="entity.orderNo != null and entity.orderNo != ''">
+                AND orderInfo.order_no LIKE CONCAT('%', #{entity.orderNo}, '%')
+            </if>
+            <if test="entity.userId != null">
+                AND orderInfo.user_id = #{entity.userId}
+            </if>
+            <if test="entity.shopId != null">
+                AND orderInfo.shop_id = #{entity.shopId}
+            </if>
+            <if test="entity.status != null">
+                AND orderInfo.status = #{entity.status}
+            </if>
+            <if test="entity.payType != null">
+                AND orderInfo.pay_type = #{entity.payType}
+            </if>
+        </where>
+    </sql>
+
+    <!-- 分页查询 -->
+    <select id="pageQuery" resultType="com.dessert.mall.module.order_info.entity.OrderInfo">
+        <include refid="selectWithRelation"/>
+        <include refid="whereCondition"/>
+        ORDER BY orderInfo.create_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <!-- 查询总数 -->
+    <select id="countQuery" resultType="java.lang.Long">
+        SELECT COUNT(1)
+        FROM order_info orderInfo
+        <include refid="whereCondition"/>
+    </select>
+
+    <!-- 列表查询（不分页） -->
+    <select id="listQuery" resultType="com.dessert.mall.module.order_info.entity.OrderInfo">
+        <include refid="selectWithRelation"/>
+        <include refid="whereCondition"/>
+        ORDER BY orderInfo.create_time DESC
+    </select>
+
+    <!-- 根据ID查询 -->
+    <select id="getById" resultType="com.dessert.mall.module.order_info.entity.OrderInfo">
+        <include refid="selectWithRelation"/>
+        WHERE orderInfo.id = #{id}
+    </select>
+
+</mapper>
