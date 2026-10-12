@@ -17,7 +17,7 @@
 | 平台管理员端 | 管理员 | 用户管理、商家审核、商品审核、订单监管、数据统计 |
 
 
-![功能模块图](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/azhou_promotion/img/module_structure/func_module_c73e0ab3b4d64914a7114ed6892f0511.png)
+![功能模块图](docs/images/01-func-module.png)
 
 
 ## 三、技术栈说明
@@ -51,63 +51,63 @@
 
 登录页：用户输入账号密码登录臻甜云商城
 
-![登录页：用户输入账号密码登录臻甜云商城](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/8c839384-a203-42ca-850d-9ac1c388731a.png)
+![登录页：用户输入账号密码登录臻甜云商城](docs/images/02-deng-lu.png)
 
 注册页：填写注册信息，创建个人用户账号
 
-![注册页：填写注册信息，创建个人用户账号](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/ffa821bc-34a9-403b-8844-205f5102a03a.png)
+![注册页：填写注册信息，创建个人用户账号](docs/images/03-zhu-ce.png)
 
 首页：展示推荐甜品商品，供用户浏览选购
 
-![首页：展示推荐甜品商品，供用户浏览选购](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/aa382748-2cdd-4c44-8625-87b6a9e3ae0c.png)
+![首页：展示推荐甜品商品，供用户浏览选购](docs/images/04-shou-ye.png)
 
 首页：展示推荐店铺和甜品商品，供用户浏览选购
 
-![首页：展示推荐店铺和甜品商品，供用户浏览选购](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/794493ea-b345-4a8b-813e-3675f12c1cf9.png)
+![首页：展示推荐店铺和甜品商品，供用户浏览选购](docs/images/05-shou-ye.png)
 
 首页：展示甜品分类与推荐商品，供用户浏览选购
 
-![首页：展示甜品分类与推荐商品，供用户浏览选购](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/6ff7121c-fd08-4c88-8c1a-06cb1f2f67e9.png)
+![首页：展示甜品分类与推荐商品，供用户浏览选购](docs/images/06-shou-ye.png)
 
 公告列表页：展示平台各类公告，供用户查看平台通知
 
-![公告列表页：展示平台各类公告，供用户查看平台通知](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/b282064f-32c8-40e7-894d-5e3dd43b361b.png)
+![公告列表页：展示平台各类公告，供用户查看平台通知](docs/images/07-gong-gao-lie-biao.png)
 
 商品详情页：展示该甜品商品的所有用户评价内容
 
-![商品详情页：展示该甜品商品的所有用户评价内容](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/0e13c6d6-9a6a-434f-8fa8-f1b0a90c4768.png)
+![商品详情页：展示该甜品商品的所有用户评价内容](docs/images/08-shang-pin-xiang-qing.png)
 
 商品详情页：向智能客服咨询甜品相关售后问题
 
-![商品详情页：向智能客服咨询甜品相关售后问题](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/e0b3618d-8c03-4082-8376-1e9045d1d1cc.png)
+![商品详情页：向智能客服咨询甜品相关售后问题](docs/images/09-shang-pin-xiang-qing.png)
 
 商品详情页：展示全麦吐司商品信息，支持选购下单
 
-![商品详情页：展示全麦吐司商品信息，支持选购下单](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/8e5ea145-2188-42fc-860f-e019b535cfa6.png)
+![商品详情页：展示全麦吐司商品信息，支持选购下单](docs/images/10-shang-pin-xiang-qing.png)
 
 智能客服页：用户向店铺智能客服咨询甜品配送问题
 
-![智能客服页：用户向店铺智能客服咨询甜品配送问题](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/193714ce-68c9-47f5-8f2f-451ad529676d.png)
+![智能客服页：用户向店铺智能客服咨询甜品配送问题](docs/images/11-zhi-neng-ke-fu.png)
 
 购物车：查看购物车中的商品，确认后准备结算
 
-![购物车：查看购物车中的商品，确认后准备结算](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/67828a1b-68e1-4894-89ac-e106dcf9b1e2.png)
+![购物车：查看购物车中的商品，确认后准备结算](docs/images/12-gou-wu-che.png)
 
 订单页：选择收货地址，确认订单后进行支付
 
-![订单页：选择收货地址，确认订单后进行支付](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/2648effa-4b74-4454-8667-5b3355450383.png)
+![订单页：选择收货地址，确认订单后进行支付](docs/images/13-ding-dan.png)
 
 订单页：查看个人不同状态的订单信息
 
-![订单页：查看个人不同状态的订单信息](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/4bbe56ce-0318-48c5-8930-22982f7f4f2e.png)
+![订单页：查看个人不同状态的订单信息](docs/images/14-ding-dan.png)
 
 个人中心页：查看并修改个人基本信息
 
-![个人中心页：查看并修改个人基本信息](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/aaa4ae07-e39d-4ece-80f0-ca931f2489e2.png)
+![个人中心页：查看并修改个人基本信息](docs/images/15-ge-ren-zhong-xin.png)
 
 收货地址管理页：管理个人收货地址，支持新增、编辑、删除操作
 
-![收货地址管理页：管理个人收货地址，支持新增、编辑、删除操作](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/1e9ad30c-b23d-4fe4-856b-7e7fa4d77412.png)
+![收货地址管理页：管理个人收货地址，支持新增、编辑、删除操作](docs/images/16-shou-huo-di-zhi-guan-li.png)
 
 
 ###### 商家端
@@ -131,51 +131,51 @@
 
 商家入驻页：填写商家入驻账号信息，提交入驻申请
 
-![商家入驻页：填写商家入驻账号信息，提交入驻申请](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/0b337ef9-edf0-4916-8021-d21293aca168.png)
+![商家入驻页：填写商家入驻账号信息，提交入驻申请](docs/images/17-shang-jia-ru-zhu.png)
 
 商家入驻页：填写店铺资料，提交商家入驻申请
 
-![商家入驻页：填写店铺资料，提交商家入驻申请](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/7de87d23-4e60-4971-8345-b87790ee0bd3.png)
+![商家入驻页：填写店铺资料，提交商家入驻申请](docs/images/18-shang-jia-ru-zhu.png)
 
 登录页：商家填写信息登录臻甜云运营平台
 
-![登录页：商家填写信息登录臻甜云运营平台](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/058fc6c9-d81e-44ac-8de1-81875b0ffd94.png)
+![登录页：商家填写信息登录臻甜云运营平台](docs/images/19-deng-lu.png)
 
 首页：展示店铺经营概览与待办提醒，提供快捷入口
 
-![首页：展示店铺经营概览与待办提醒，提供快捷入口](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/c23fea2e-456f-480e-878f-e2b62a9a908f.png)
+![首页：展示店铺经营概览与待办提醒，提供快捷入口](docs/images/20-shou-ye.png)
 
 店铺信息管理页：查看已审核通过的商家店铺详细信息
 
-![店铺信息管理页：查看已审核通过的商家店铺详细信息](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/a5158d54-b2d8-48da-8eee-abc7d66ac6a7.png)
+![店铺信息管理页：查看已审核通过的商家店铺详细信息](docs/images/21-dian-pu-xin-xi-guan-li.png)
 
 商品管理：查看并管理本店铺的各类甜品商品
 
-![商品管理：查看并管理本店铺的各类甜品商品](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/0b07e540-e59e-43ed-85c5-62cb6dce55f9.png)
+![商品管理：查看并管理本店铺的各类甜品商品](docs/images/22-shang-pin-guan-li.png)
 
 商品管理：填写商品信息，提交新增甜品商品
 
-![商品管理：填写商品信息，提交新增甜品商品](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/22b4efe2-7a96-4017-879a-8336d55cd9e7.png)
+![商品管理：填写商品信息，提交新增甜品商品](docs/images/23-shang-pin-guan-li.png)
 
 商品管理：填写商品信息，新增甜品商品
 
-![商品管理：填写商品信息，新增甜品商品](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/58092967-7951-48f7-84f9-322cd5bc8e68.png)
+![商品管理：填写商品信息，新增甜品商品](docs/images/24-shang-pin-guan-li.png)
 
 订单管理页：查看店铺订单，对待发货订单进行发货处理
 
-![订单管理页：查看店铺订单，对待发货订单进行发货处理](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/922fdb96-b429-4941-8e9e-40eeecd2b9f5.png)
+![订单管理页：查看店铺订单，对待发货订单进行发货处理](docs/images/25-ding-dan-guan-li.png)
 
 库存预警页：查看店铺商品库存，展示库存预警状态
 
-![库存预警页：查看店铺商品库存，展示库存预警状态](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/67a1177a-f59b-4cfe-8893-0856c49a6304.png)
+![库存预警页：查看店铺商品库存，展示库存预警状态](docs/images/26-ku-cun-yu-jing.png)
 
 店铺数据统计页：查看本店订单、商品的销售统计数据
 
-![店铺数据统计页：查看本店订单、商品的销售统计数据](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/0b6cf4c3-3d79-406d-82b4-3eb7ca5b8668.png)
+![店铺数据统计页：查看本店订单、商品的销售统计数据](docs/images/27-dian-pu-shu-ju-tong-ji.png)
 
 FAQ管理页：管理店铺智能问答机器人的常见问题
 
-![FAQ管理页：管理店铺智能问答机器人的常见问题](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/244bd15f-5cf0-4135-8035-a6500a82e61a.png)
+![FAQ管理页：管理店铺智能问答机器人的常见问题](docs/images/28-faq-guan-li.png)
 
 
 ###### 平台管理员端
@@ -200,55 +200,55 @@ FAQ管理页：管理店铺智能问答机器人的常见问题
 
 首页：展示平台数据概览与常用功能快捷入口
 
-![首页：展示平台数据概览与常用功能快捷入口](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/cfc84eeb-2152-4496-86d6-4af619583ab0.png)
+![首页：展示平台数据概览与常用功能快捷入口](docs/images/29-shou-ye.png)
 
 用户管理：展示系统用户列表，支持查询和管理用户
 
-![用户管理：展示系统用户列表，支持查询和管理用户](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/31a06e27-00c5-435a-8ca8-e59375e79bde.png)
+![用户管理：展示系统用户列表，支持查询和管理用户](docs/images/30-yong-hu-guan-li.png)
 
 商家审核：对商家提交的入驻申请进行审核
 
-![商家审核：对商家提交的入驻申请进行审核](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/d09a6237-6408-4eba-806e-e9f321a45f11.png)
+![商家审核：对商家提交的入驻申请进行审核](docs/images/31-shang-jia-shen-he.png)
 
 商家审核：查看待审核商家信息，进行入驻资质审核
 
-![商家审核：查看待审核商家信息，进行入驻资质审核](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/43017dbe-0cd4-4ea8-8d33-a9b47eeecd60.png)
+![商家审核：查看待审核商家信息，进行入驻资质审核](docs/images/32-shang-jia-shen-he.png)
 
 商家列表页：查看商家信息与审核状态，管理商家账号
 
-![商家列表页：查看商家信息与审核状态，管理商家账号](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/974fd182-9284-4ee6-872f-ec4a40f65892.png)
+![商家列表页：查看商家信息与审核状态，管理商家账号](docs/images/33-shang-jia-lie-biao.png)
 
 商品分类管理：管理员管理维护平台的商品分类信息
 
-![商品分类管理：管理员管理维护平台的商品分类信息](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/a17150e5-c2b7-4868-8eab-afd2d7ad20a6.png)
+![商品分类管理：管理员管理维护平台的商品分类信息](docs/images/34-shang-pin-fen-lei-guan-li.png)
 
 商品管理：管理员查看和管理全平台所有商品
 
-![商品管理：管理员查看和管理全平台所有商品](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/e9809fcb-35f6-489f-8077-09a1aca82876.png)
+![商品管理：管理员查看和管理全平台所有商品](docs/images/35-shang-pin-guan-li.png)
 
 商品审核：审核商家提交的待审核甜品商品
 
-![商品审核：审核商家提交的待审核甜品商品](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/d56b7f31-2a49-4d7e-81f8-c8802938a981.png)
+![商品审核：审核商家提交的待审核甜品商品](docs/images/36-shang-pin-shen-he.png)
 
 订单管理：监管平台所有订单，可查看订单详情
 
-![订单管理：监管平台所有订单，可查看订单详情](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/09ad2010-f41b-4128-83e6-1f61073d84df.png)
+![订单管理：监管平台所有订单，可查看订单详情](docs/images/37-ding-dan-guan-li.png)
 
 公告管理页：管理平台公告，可进行增删改查操作
 
-![公告管理页：管理平台公告，可进行增删改查操作](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/e0d4fe46-c406-4c44-821c-13757c40b525.png)
+![公告管理页：管理平台公告，可进行增删改查操作](docs/images/38-gong-gao-guan-li.png)
 
 轮播图管理：管理员管理平台的轮播图广告位
 
-![轮播图管理：管理员管理平台的轮播图广告位](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/af956c6b-bb34-4d1e-8852-f3dfa86b15b2.png)
+![轮播图管理：管理员管理平台的轮播图广告位](docs/images/39-lun-bo-tu-guan-li.png)
 
 数据统计页：展示平台各类运营统计数据与销售趋势
 
-![数据统计页：展示平台各类运营统计数据与销售趋势](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/2bc4442d-f68a-40ae-8646-a113ef2896c3.png)
+![数据统计页：展示平台各类运营统计数据与销售趋势](docs/images/40-shu-ju-tong-ji.png)
 
 数据统计页：展示平台各类运营统计数据，供管理员查看
 
-![数据统计页：展示平台各类运营统计数据，供管理员查看](https://code-graden-server-dev.oss-cn-beijing.aliyuncs.com/2026-06-09/2faa48b6-0524-43f4-8184-a0cc718bd8b0.png)
+![数据统计页：展示平台各类运营统计数据，供管理员查看](docs/images/41-shu-ju-tong-ji.png)
 
 
 ## 五、主要业务流程
